@@ -199,12 +199,11 @@ function App() {
 
       <div className="principles">
         {[
-          { step: '01', word: 'Listen', text: 'Every concern and idea from residents is heard.' },
-          { step: '02', word: 'Act', text: 'Real work on the ground — parks, streets, schools.' },
-          { step: '03', word: 'Deliver', text: 'Visible results the community can count on.' },
+          { word: 'Listen', text: 'Every concern and idea from residents is heard.' },
+          { word: 'Act', text: 'Real work on the ground — parks, streets, schools.' },
+          { word: 'Deliver', text: 'Visible results the community can count on.' },
         ].map((p, i) => (
           <div className="principle reveal" key={p.word} style={{ transitionDelay: `${i * 100}ms` }}>
-            <span className="principle-step">{p.step}</span>
             <h3>{p.word}</h3>
             <p>{p.text}</p>
           </div>

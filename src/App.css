@@ -339,14 +339,6 @@
   box-shadow: 0 14px 32px rgba(6, 95, 70, 0.14);
 }
 
-.principle-step {
-  display: inline-block;
-  font-weight: 900;
-  font-size: 0.8rem;
-  letter-spacing: 1.5px;
-  color: var(--teal);
-  margin-bottom: 10px;
-}
 
 .principle h3 {
   color: var(--purple-deep);
