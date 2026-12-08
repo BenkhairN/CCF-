@@ -855,6 +855,34 @@
   color: rgba(240, 199, 94, 0.55);
 }
 
+.footer-gold .footer-col h4 {
+  color: #d4af37;
+}
+
+.footer-gold .footer-col a {
+  color: rgba(240, 199, 94, 0.55);
+}
+
+.footer-gold .footer-col a:hover {
+  color: #f0c75e;
+}
+
+.footer-gold .footer-social a {
+  border-color: rgba(212, 175, 55, 0.4);
+  color: rgba(240, 199, 94, 0.7);
+}
+
+.footer-gold .footer-social a:hover {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #14101f;
+}
+
+.footer-gold .footer-bottom {
+  border-top-color: rgba(212, 175, 55, 0.2);
+  color: rgba(240, 199, 94, 0.4);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .greetings {
     background: #14101f;
@@ -880,11 +908,44 @@
 /* ===== Footer ===== */
 .footer {
   margin-top: auto;
-  text-align: center;
-  padding: 40px 5%;
+  padding: 48px 5% 28px;
   background: var(--purple-dark);
   color: rgba(255, 255, 255, 0.75);
   font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.footer-col h4 {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 12px;
+}
+
+.footer-col a {
+  display: block;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: var(--teal-light);
+}
+
+.footer-col p {
+  margin-bottom: 8px;
 }
 
 .footer-name {
@@ -901,8 +962,55 @@
   margin-top: 14px;
 }
 
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-social a:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
   .section {
     padding: 56px 6%;
   }

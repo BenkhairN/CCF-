@@ -338,9 +338,34 @@ function App() {
       </section>
 
       <footer className={`footer ${greetIn ? 'footer-gold' : ''}`}>
-        <p className="footer-name">Clifton A. D. Cleare-Francis</p>
-        <p>Councilor for the Pineridge Constituency</p>
-        <p className="footer-slogan">One Pineridge. One Future.</p>
+        <div className="footer-grid">
+          <div className="footer-col footer-brand">
+            <p className="footer-name">Clifton A. D. Cleare-Francis</p>
+            <p>Councilor for the Pineridge Constituency</p>
+            <p className="footer-slogan">One Pineridge. One Future.</p>
+          </div>
+          <div className="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#about">About</a>
+            <a href="#record">Record</a>
+            <a href="#priorities">Priorities</a>
+            <a href="#voice">Voice a Concern</a>
+          </div>
+          <div className="footer-col">
+            <h4>Contact</h4>
+            <p>Email: info@example.com</p>
+            <p>Phone: (242) 000-0000</p>
+            <p>Office: Pineridge, Freeport</p>
+            <div className="footer-social">
+              <a href="#" aria-label="Facebook">f</a>
+              <a href="#" aria-label="Instagram">ig</a>
+              <a href="#" aria-label="WhatsApp">wa</a>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Clifton Cleare-Francis · Pineridge Constituency</p>
+        </div>
       </footer>
     </>
   )
