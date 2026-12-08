@@ -1020,6 +1020,19 @@
   background: #d4af37;
 }
 
+.nav-gold .nav-cta {
+  background: #d4af37;
+  color: #14101f !important;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.55);
+  transition: background 0.8s ease, color 0.8s ease, box-shadow 0.8s ease,
+    transform 0.2s ease;
+}
+
+.nav-gold .nav-cta:hover {
+  background: #f0c75e;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+}
+
 .footer {
   border-top: 3px solid transparent;
   transition: background-color 0.8s ease, border-color 0.8s ease;
