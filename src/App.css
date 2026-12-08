@@ -51,14 +51,14 @@
 }
 
 .nav-brand {
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: var(--purple-deep);
-  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
 }
 
-.nav-brand span {
-  color: var(--teal);
+.nav-brand img {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .nav-links {
@@ -813,12 +813,8 @@
   border-bottom-color: rgba(212, 175, 55, 0.3);
 }
 
-.nav-gold .nav-brand {
-  color: #f0c75e;
-}
-
-.nav-gold .nav-brand span {
-  color: #d4af37;
+.nav-gold .nav-brand img {
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.4));
 }
 
 .nav-gold .nav-links a:not(.nav-cta) {
@@ -1090,9 +1086,8 @@
     padding: 10px 5%;
   }
 
-  .nav-brand {
-    font-size: 0.95rem;
-    white-space: nowrap;
+  .nav-brand img {
+    height: 36px;
   }
 
   .nav-toggle {

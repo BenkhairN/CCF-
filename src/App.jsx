@@ -143,7 +143,7 @@ function App() {
     <>
       <header className={`nav ${scrolled ? 'nav-scrolled' : ''} ${greetIn ? 'nav-gold' : ''}`}>
         <a className="nav-brand" href="#top">
-          Clifton <span>Cleare-Francis</span>
+          <img src="/images/logo.png" alt="Clifton Cleare-Francis" />
         </a>
         <button
           className="nav-toggle"
