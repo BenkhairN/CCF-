@@ -14,6 +14,27 @@ const RESULTS = [
   'Established the first Emergency Operations Centre for community resilience.',
 ]
 
+const TESTIMONIALS = [
+  {
+    quote:
+      "Clifton doesn't just make promises — you see the work. The park our kids play in today is proof.",
+    name: 'Martha Rolle',
+    tag: 'Hudson Estate resident',
+  },
+  {
+    quote:
+      'When the hurricane season came, we were ready — because he made sure we were.',
+    name: 'James Cooper',
+    tag: 'Community volunteer',
+  },
+  {
+    quote:
+      "He listens. That sounds simple, but it's rare. Every concern I've raised got a real answer.",
+    name: 'Senior resident',
+    tag: 'Neko Grant',
+  },
+]
+
 const PRIORITIES = [
   {
     title: 'Interact with Government Agencies',
@@ -108,6 +129,8 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [greetIn, setGreetIn] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const aerialRef = useRef(null)
+  const [aerialIn, setAerialIn] = useState(false)
   useScrollReveal()
 
   useEffect(() => {
@@ -126,12 +149,45 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const el = aerialRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(([entry]) => setAerialIn(entry.isIntersecting), {
+      threshold: 0.2,
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!aerialIn) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const el = aerialRef.current
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight
+        const img = el.querySelector('img')
+        if (img) img.style.transform = `scale(1.18) translateY(${progress * -46}px)`
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [aerialIn])
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (e.target.website.value) return
     const saved = JSON.parse(localStorage.getItem('pineridge-concerns') || '[]')
     saved.push({ ...form, date: new Date().toISOString() })
     localStorage.setItem('pineridge-concerns', JSON.stringify(saved))
@@ -143,7 +199,7 @@ function App() {
     <>
       <header className={`nav ${scrolled ? 'nav-scrolled' : ''} ${greetIn ? 'nav-gold' : ''}`}>
         <a className="nav-brand" href="#top">
-          <img src="/images/logo.png" alt="Clifton Cleare-Francis" />
+          <img src="/images/logo-small.png" alt="Clifton Cleare-Francis" />
         </a>
         <button
           className="nav-toggle"
@@ -193,7 +249,7 @@ function App() {
         </div>
         <div className="hero-photo">
           <div className="hero-caption">Community First. Always.</div>
-          <img src="/images/hero-banner.png" alt="Clifton A. D. Cleare-Francis — One Pineridge. One Future." />
+          <img src="/images/hero-banner.jpg" alt="Clifton A. D. Cleare-Francis — One Pineridge. One Future." />
         </div>
       </section>
 
@@ -213,7 +269,7 @@ function App() {
       <section className="section reveal" id="about">
         <h2>About Your Councilor</h2>
         <div className="about-grid">
-          <img className="about-photo" src="/images/portrait-3.jpg" alt="Clifton Cleare-Francis" />
+          <img className="about-photo" src="/images/portrait-3.jpg" alt="Clifton Cleare-Francis" loading="lazy" />
           <div>
             <p>
               Clifton A. D. Cleare-Francis serves the residents of Pineridge with a simple
@@ -236,6 +292,16 @@ function App() {
             </li>
           ))}
         </ul>
+        <div className="park-gallery reveal">
+          <figure className="park-photo">
+            <img src="/images/neko-grant-park.jpg" alt="Playground equipment at Neko Grant Park" loading="lazy" />
+            <figcaption>Neko Grant Park — new playground equipment</figcaption>
+          </figure>
+          <figure className="park-photo">
+            <img src="/images/neko-grant-park-2.webp" alt="Landscaped grounds around Neko Grant Park" loading="lazy" />
+            <figcaption>Community green spaces across Pineridge</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="section reveal" id="priorities">
@@ -250,6 +316,30 @@ function App() {
           ))}
         </div>
       </section>
+
+      <section className="section section-alt reveal" id="testimonials">
+        <h2>What Residents Say</h2>
+        <p className="section-sub">Real words from the people of Pineridge.</p>
+        <div className="testimonials-grid">
+          {TESTIMONIALS.map((t, i) => (
+            <figure key={t.name} className="testimonial-card reveal" style={{ transitionDelay: `${i * 90}ms` }}>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption>
+                <span className="testimonial-name">{t.name}</span>
+                <span className="testimonial-tag">{t.tag}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <div className={`aerial-strip ${aerialIn ? 'aerial-in' : ''}`} ref={aerialRef}>
+        <img src="/images/aerial.jpg" alt="Aerial view of the Pineridge community" loading="lazy" />
+        <div className="aerial-overlay">
+          <p className="aerial-text">This is Pineridge.</p>
+          <p className="aerial-sub">Green. Growing. Home.</p>
+        </div>
+      </div>
 
       <section className="section section-voice reveal" id="voice">
         <h2>Your Voice Matters</h2>
@@ -294,6 +384,10 @@ function App() {
                 />
               </div>
             </div>
+            <div className="hp-field" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input id="website" type="text" name="website" tabIndex="-1" autoComplete="off" />
+            </div>
             <div className="field">
               <label htmlFor="message">Your Concern or Comment</label>
               <textarea
@@ -331,7 +425,7 @@ function App() {
           </p>
           <div className="greetings-grid">
             <figure className="greeting-card greeting-card-main">
-              <img src="/images/christmas.jpg" alt="Merry Christmas — Season's Greetings from Clifton Cleare-Francis, Councilor for Pineridge" />
+              <img src="/images/christmas.jpg" alt="Merry Christmas — Season's Greetings from Clifton Cleare-Francis, Councilor for Pineridge" loading="lazy" />
             </figure>
           </div>
         </div>
