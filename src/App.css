@@ -51,14 +51,34 @@
 }
 
 .nav-brand {
-  display: flex;
+  display: grid;
   align-items: center;
 }
 
 .nav-brand img {
+  grid-area: 1 / 1;
   height: 44px;
   width: auto;
   display: block;
+  transition: opacity 0.8s ease;
+}
+
+.nav-brand .nav-logo-dark {
+  opacity: 0;
+}
+
+.nav-gold .nav-logo-light {
+  opacity: 0;
+}
+
+.nav-gold .nav-logo-dark {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-brand img {
+    transition: none;
+  }
 }
 
 .nav-links {
@@ -1004,7 +1024,7 @@
   border-bottom-color: rgba(212, 175, 55, 0.3);
 }
 
-.nav-gold .nav-brand img {
+.nav-brand .nav-logo-dark {
   filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.4));
 }
 
