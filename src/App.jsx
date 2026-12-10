@@ -126,6 +126,8 @@ function Counter({ target, suffix = '', label }) {
 function App() {
   const [form, setForm] = useState({ name: '', contact: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const [scrolled, setScrolled] = useState(false)
   const [greetIn, setGreetIn] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -185,14 +187,28 @@ function App() {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (e.target.website.value) return
-    const saved = JSON.parse(localStorage.getItem('pineridge-concerns') || '[]')
-    saved.push({ ...form, date: new Date().toISOString() })
-    localStorage.setItem('pineridge-concerns', JSON.stringify(saved))
-    setSubmitted(true)
-    setForm({ name: '', contact: '', message: '' })
+    if (e.target.website.value) {
+      setSubmitted(true)
+      return
+    }
+    setSending(true)
+    setSendError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (!res.ok) throw new Error()
+      setSubmitted(true)
+      setForm({ name: '', contact: '', message: '' })
+    } catch {
+      setSendError('Something went wrong — please try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -401,8 +417,9 @@ function App() {
                 placeholder="Tell us what's on your mind..."
               />
             </div>
-            <button type="submit" className="btn btn-primary">
-              Submit
+            {sendError && <p className="form-error">{sendError}</p>}
+            <button type="submit" className="btn btn-primary" disabled={sending}>
+              {sending ? 'Sending…' : 'Submit'}
             </button>
           </form>
         )}
@@ -448,7 +465,7 @@ function App() {
           </div>
           <div className="footer-col">
             <h4>Contact</h4>
-            <p>Email: info@example.com</p>
+            <p>Email: info@ccfreelection.com</p>
             <p>Phone: (242) 000-0000</p>
             <p>Office: Pineridge, Freeport</p>
             <div className="footer-social">
